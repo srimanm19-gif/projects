@@ -1,0 +1,42 @@
+{
+  "dashboard_id": "exec_sales_overview",
+  "title": "Global Sales Overview",
+  "data_source": "ecommerce_transactions_v1",
+  "panels": [
+    {
+      "id": "panel_revenue_trend",
+      "title": "Daily Revenue Trend",
+      "type": "time_series",
+      "config": {
+        "x_axis": "timestamp",
+        "y_axis": "revenue",
+        "aggregation": "sum"
+      },
+      "allowed_roles": ["admin", "executive", "analyst", "support"],
+      "layout": {"width": 12, "height": 4}
+    },
+    {
+      "id": "panel_revenue_by_region",
+      "title": "Revenue by Region",
+      "type": "bar_chart",
+      "config": {
+        "x_axis": "region",
+        "y_axis": "revenue",
+        "aggregation": "sum"
+      },
+      "allowed_roles": ["admin", "executive"],
+      "layout": {"width": 6, "height": 4}
+    },
+    {
+      "id": "panel_transaction_status",
+      "title": "Transaction Status",
+      "type": "pie_chart",
+      "config": {
+        "dimension": "status",
+        "metric": "revenue"
+      },
+      "allowed_roles": ["admin", "analyst", "support"],
+      "layout": {"width": 6, "height": 4}
+    }
+  ]
+}
